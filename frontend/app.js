@@ -45,9 +45,13 @@ if (ct) {
         if (b.dataset.p !== undefined) cart[i].q++;
         if (b.dataset.d !== undefined) cart.splice(i, 1); draw()
     });
-    $('#calc').onclick = () => { const v = $('#cep').value.replace(/\D/g, ''); 
-        if (v.length !== 8) { $('#cep').focus(); 
-            return alert('Digite um CEP com 8 números.') } frete = 49.9; draw() };
+    $('#calc').onclick = () => {
+        const v = $('#cep').value.replace(/\D/g, '');
+        if (v.length !== 8) {
+            $('#cep').focus();
+            return alert('Digite um CEP com 8 números.')
+        } frete = 49.9; draw()
+    };
     $('#buy').onclick = () => alert(cart.length ? 'Compra finalizada! (simulação)' : 'Adicione produtos ao carrinho.');
     draw();
 }

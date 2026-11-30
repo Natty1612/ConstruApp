@@ -4,12 +4,29 @@ const dep = document.body.dataset.area === 'deposito';
 const pg = document.body.dataset.page || '';
 
 /* header */
-const nav = dep ? [['CATÁLOGO', 'deposito-perfil.html'], ['CADASTRAR', 'deposito-cadastrar-produto.html'], ['PEDIDOS', '#']]
-    : [['PRODUTOS', 'produtos.html'], [document.body.dataset.nav2 || 'MEU CARRINHO', document.body.dataset.nav2 ? '#' : 'carrinho.html'], ['DEPÓSITOS', 'cadastro-deposito.html']];
-$('#hd').outerHTML = `<header class="hd"><a class="logo" href="produtos.html">DISK<b></b>BRA</a>
-<nav>${nav.map(n => `<a href="${n[1]}">${n[0]}</a>`).join('')}</nav>
-<form class="search" onsubmit="event.preventDefault();location.href='produtos.html?q='+encodeURIComponent(this.q.value)"><input name="q" placeholder="Busque o que procura aqui...." aria-label="Buscar"><button aria-label="Buscar">🔍</button></form>
-<a class="user" href="${dep ? 'deposito-perfil.html' : 'conta.html'}" aria-label="Minha conta">👤</a></header>`;
+const nav2Label = document.body.dataset.nav2 || 'MEU CARRINHO';
+const nav2Href = document.body.dataset.nav2Url || (document.body.dataset.nav2 ? 'conta.html#pedidos' : 'carrinho.html');
+const nav = dep ? [['MINHA LOJA', 'deposito-perfil.html'], ['ESTOQUE', 'deposito-estoque.html'], ['PEDIDOS', 'deposito-pedidos.html']]
+    : [['PRODUTOS', 'produtos.html'], [nav2Label, nav2Href], ['DEPÓSITOS', 'depositos.html']];
+
+$('#hd').outerHTML = `<header class="hd">
+    <a class="logo" href="produtos.html">
+        <img src="img/Logo.png" alt="DiskObra">
+    </a>
+
+    <nav>
+        ${nav.map(n => `<a href="${n[1]}">${n[0]}</a>`).join('')}
+    </nav>
+
+    <form class="search" onsubmit="event.preventDefault();location.href='produtos.html?q='+encodeURIComponent(this.q.value)">
+        <input name="q" placeholder="Busque o que procura aqui..." aria-label="Buscar">
+        <button type="submit" aria-label="Buscar">
+            <img src="img/icons/search.png" alt="Buscar">
+        </button>
+    </form>
+
+    <a class="user" href="${dep ? 'deposito-perfil.html' : 'conta.html'}" aria-label="Minha conta">👤</a>
+</header>`;
 
 /* sidebar depósito */
 const sb = $('#sidebar');

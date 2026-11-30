@@ -1,11 +1,11 @@
 :root {
-    --navy: #003366;
-    --orange: #ff6000;
+    --navy: black;
+    --orange: white;
     --green: #7ab800;
     --bg: #eee;
     --card: #f8f6f6;
     --line: #b8c4d0;
-    --ink: #000
+    --ink: black;
 }
 
 * {
@@ -16,9 +16,13 @@
 
 body {
     font-family: 'Montserrat', sans-serif;
-    background: var(--bg);
     color: var(--ink);
-    min-height: 100vh
+    min-height: 100vh;
+    background-image: url('img/Fundo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 .site-toast-region {
@@ -229,26 +233,17 @@ select {
     grid-template-columns: 150px minmax(0, 1fr) minmax(260px, 380px) 48px;
     align-items: center;
     column-gap: clamp(16px, 2vw, 28px);
-
     padding: 8px 40px;
     min-height: 128px;
-
-    background: linear-gradient(
-        180deg,
-        rgba(143, 220, 124, 0.65),
-        rgba(201, 243, 184, 0.65) 60%,
-        rgba(208, 241, 211, 0.65)
-    ),
-    url("img/Fundo.jpg");
-
+    background-color: rgba(15, 26, 44, 1.0);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
 
 .logo img {
-    height: 85px;
-    width: 150px;
+    height: 65px;
+    width: 130px;
 }
 
 .hd nav {
@@ -260,7 +255,7 @@ select {
 }
 
 .hd nav a {
-    color: var(--navy);
+    color: white;
     text-decoration: none;
     font-size: clamp(16px, 1.65vw, 22px);
     white-space: nowrap;
@@ -318,8 +313,8 @@ select {
 }
 
 .hd .logout {
-    background: #d00;
-    color: #fff;
+    background: white;
+    color: black;
     text-decoration: none;
     border-radius: 30px;
     padding: 10px 20px;
@@ -335,7 +330,7 @@ select {
 .auth {
   min-height: 100vh; 
   background-color: #ffffff;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('img/Fundo.jpg');
+  background-image:url('img/Fundo.jpg');
   background-size: cover;       
   background-position: center;  
   background-repeat: no-repeat; 
@@ -405,9 +400,8 @@ select {
     width: 100%;
     height: 70px;
     border: 0;
-    border-radius: 35px;
     background: var(--orange);
-    color: #fff;
+    color: var(--ink);
     font-weight: 700;
     font-size: 20px;
     cursor: pointer;
@@ -646,7 +640,6 @@ main {
     margin-top: 10px;
     background: #f00;
     color: #fff;
-    border-radius: 30px;
     padding: 10px 16px;
     justify-content: center
 }
@@ -1035,7 +1028,6 @@ main {
     color: #fff;
     font-weight: 700;
     border: 0;
-    border-radius: 10px;
     padding: 16px 26px;
     font-size: 19px;
     cursor: pointer;
@@ -1313,7 +1305,6 @@ main {
 .inventory-delete {
     font: inherit;
     border: 0;
-    border-radius: 20px;
     padding: 9px 14px;
     cursor: pointer
 }
@@ -1662,7 +1653,6 @@ main {
 
 .sum .summary-inline .btn-or {
     align-self: stretch;
-    border-radius: 8px;
     padding: 0 16px;
     font-size: 15px
 }
@@ -2240,9 +2230,8 @@ main {
     height: 50px;
     margin-top: 46px;
     border: none;
-    border-radius: 45px;
-    background: var(--orange);
-    color: #fff;
+    background: white;
+    color: black;
     font-family: inherit;
     font-size: 23px;
     font-weight: 700;
@@ -2251,10 +2240,6 @@ main {
     justify-content: center;
     cursor: pointer;
     transition: 0.2s;
-}
-
-.btn-enviar:hover {
-    background: #e65300;
 }
 
 .voltar-login {
@@ -2374,7 +2359,6 @@ main {
     height: 50px;
     margin-top: 46px;
     border: none;
-    border-radius: 45px;
     background: var(--orange);
     color: #fff;
     font-family: inherit;
@@ -2460,20 +2444,15 @@ main {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-
     background: var(--orange);
     color: #fff;
     border: 0;
-    border-radius: 22px;
-
     padding: 10px 18px;
     font-size: 16px;
     cursor: pointer;
-
     white-space: normal;
     overflow-wrap: anywhere;
     text-align: center;
-
     margin-top: auto;
 }
 
@@ -2869,4 +2848,11 @@ main {
     .store-logo-upload {
         flex-basis: 150px;
     }
+}
+
+button,
+.btn-or,
+.btn-gr,
+.btn-main {
+    color: black;
 }

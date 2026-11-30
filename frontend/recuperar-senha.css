@@ -81,16 +81,10 @@
     padding: 12px 18px;
     border: 0;
     border-radius: 8px;
-    background: #ff6000;
-    color: #fff;
-    font: inherit;
+    background: white;
+    color: black;
     font-weight: 700;
     cursor: pointer;
-}
-
-.btn-enviar:hover,
-.btn-enviar-senha:hover {
-    background: #e65300;
 }
 
 .btn-enviar:disabled,
@@ -130,4 +124,10 @@
     .card-redefinir-senha {
         padding: 26px 20px;
     }
+}
+
+.btn-enviar,
+.btn-enviar-senha {
+    background-color: #fff !important;
+    color: #000 !important;
 }
